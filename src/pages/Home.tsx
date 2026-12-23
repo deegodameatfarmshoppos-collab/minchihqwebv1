@@ -79,8 +79,8 @@ function IconCard({
   body: string;
 }) {
   return (
-    <div className="flex flex-col gap-3 rounded-2xl border border-navy-100 bg-white p-6 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_40px_-20px_rgba(21,22,42,0.14)]">
-      <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-orange-50">
+    <div className="group relative flex flex-col gap-3 border-l-2 border-navy-100 pl-5 transition-all duration-300 hover:border-brand-orange">
+      <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-orange-50 transition-transform duration-300 group-hover:scale-105">
         <Icon className="h-5 w-5 text-brand-orange" />
       </span>
       <h3 className="text-base font-bold text-navy-800">{title}</h3>
@@ -156,6 +156,17 @@ function FaqItem({ q, a }: { q: string; a: string }) {
 }
 
 /* ─── Client list ─── */
+const imageSources = {
+  hero: 'https://images.pexels.com/photos/36477913/pexels-photo-36477913.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+  reality: 'https://images.pexels.com/photos/5899096/pexels-photo-5899096.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+  balance: 'https://images.pexels.com/photos/8623373/pexels-photo-8623373.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+  forward: 'https://images.pexels.com/photos/39219411/pexels-photo-39219411.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+  hands: 'https://images.pexels.com/photos/8938259/pexels-photo-8938259.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+  partnership: 'https://images.pexels.com/photos/36729739/pexels-photo-36729739.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+  investment: 'https://images.pexels.com/photos/319941/pexels-photo-319941.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+  contact: 'https://images.pexels.com/photos/10975691/pexels-photo-10975691.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+};
+
 const clientLogos = [
   'Malu','Cactus','The Roost','Breathe Collections','A2','Crave','Hakuna Matata','Kisa',
   'Dream Cabana','The Cinnamon Trail','Mellow','Kabala Sunset','Aliment','COCO Kitchen',
@@ -273,11 +284,11 @@ export default function Home() {
             </div>
 
             {/* Right — photo with wave overlay */}
-            <Reveal delay={1} className="relative h-[460px] overflow-hidden rounded-3xl sm:h-[540px] lg:h-[640px]">
+            <Reveal delay={1} className="relative h-[460px] overflow-hidden fade-left-bottom sm:h-[540px] lg:h-[640px]">
               <img
-                src="https://images.pexels.com/photos/36477913/pexels-photo-36477913.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+                src={imageSources.hero}
                 alt="Beachfront hospitality resort at sunset"
-                className="absolute inset-0 h-full w-full object-cover"
+                className="absolute inset-0 h-full w-full object-cover saturate-[0.92] transition-transform duration-700 hover:scale-[1.03]"
               />
               {/* Gradient wave overlay at the bottom */}
               <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-white/60 to-transparent" />
@@ -306,9 +317,9 @@ export default function Home() {
                 body="It's rewarding, but it can also be overwhelming — especially when you're expected to be everywhere and handle everything."
               />
             </div>
-            <Reveal delay={1} className="relative h-72 overflow-hidden rounded-3xl sm:h-80">
+            <Reveal delay={1} className="relative h-72 overflow-hidden fade-left sm:h-80">
               <img
-                src="https://images.pexels.com/photos/5899096/pexels-photo-5899096.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+                src={imageSources.reality}
                 alt="Business owner stressed at laptop"
                 className="absolute inset-0 h-full w-full object-cover object-top"
               />
@@ -321,7 +332,7 @@ export default function Home() {
 
         {/* Pain-point cards */}
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 pt-16">
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
             {[
               { icon: FileText, title: 'Too many documents', body: 'Bills, receipts, invoices, reports... it never ends.' },
               { icon: Users, title: 'Too many responsibilities', body: 'People, operations, stock, money, compliance and more.' },
@@ -344,11 +355,11 @@ export default function Home() {
       <section className="relative overflow-hidden bg-[#FFFBF5] py-24 lg:py-32">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="grid items-center gap-12 lg:grid-cols-2">
-            <Reveal delay={1} className="order-2 lg:order-1 relative h-72 overflow-hidden rounded-3xl sm:h-80">
+            <Reveal delay={1} className="order-2 lg:order-1 relative h-80 overflow-hidden fade-right-bottom sm:h-[26rem] lg:-ml-20">
               <img
-                src="https://images.pexels.com/photos/8623373/pexels-photo-8623373.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+                src={imageSources.balance}
                 alt="Family enjoying life on the beach"
-                className="absolute inset-0 h-full w-full object-cover"
+                className="absolute inset-0 h-full w-full object-cover saturate-[0.92] transition-transform duration-700 hover:scale-[1.03]"
               />
             </Reveal>
             <div className="order-1 lg:order-2">
@@ -367,7 +378,7 @@ export default function Home() {
             <Reveal>
               <h3 className="text-xl font-bold text-navy-800 mb-8">Imagine having more...</h3>
             </Reveal>
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+            <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
               {[
                 { icon: Users2, title: 'Family time', body: 'Be more present for the people who matter most.' },
                 { icon: Palmtree, title: 'Personal freedom', body: 'Travel, explore and enjoy life without constant business stress.' },
@@ -396,10 +407,10 @@ export default function Home() {
       {/* ══════════════════════════════════════════════════════
           PAGE 4 — A DIFFERENT WAY FORWARD
       ══════════════════════════════════════════════════════ */}
-      <section className="relative overflow-hidden bg-white py-24 lg:py-32">
+      <section className="relative overflow-hidden bg-[#FFFBF5] py-24 lg:py-32">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="grid items-center gap-12 lg:grid-cols-2">
-            <div>
+            <div className="relative z-10">
               <SectionHeader
                 pre="A Different Way Forward"
                 title="A different way"
@@ -413,11 +424,11 @@ export default function Home() {
                 </p>
               </Reveal>
             </div>
-            <Reveal delay={1} className="relative h-72 overflow-hidden rounded-3xl sm:h-80">
+            <Reveal delay={1} className="relative h-72 overflow-hidden fade-left sm:h-80">
               <img
-                src="https://images.pexels.com/photos/39219411/pexels-photo-39219411.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+                src={imageSources.forward}
                 alt="Relaxed entrepreneur at laptop"
-                className="absolute inset-0 h-full w-full object-cover"
+                className="absolute inset-0 h-full w-full object-cover saturate-[0.92] transition-transform duration-700 hover:scale-[1.03]"
               />
             </Reveal>
           </div>
@@ -436,7 +447,7 @@ export default function Home() {
               A people-powered, technology-enabled service that delivers real outcomes — not just software.
             </p>
           </Reveal>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 divide-y divide-navy-100 border-y border-navy-100 sm:grid sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
             {[
               { icon: Users, title: 'People', body: 'A dedicated team that gets the work done for you.' },
               { icon: Monitor, title: 'Technology', body: 'Simple, connected tools to capture, organise and manage information.' },
@@ -490,11 +501,11 @@ export default function Home() {
                 </div>
               </Reveal>
             </div>
-            <Reveal delay={1} className="relative h-80 overflow-hidden rounded-3xl sm:h-96">
+            <Reveal delay={1} className="relative h-80 overflow-hidden fade-left-bottom sm:h-[30rem] lg:mr-[-8rem]">
               <img
-                src="https://images.pexels.com/photos/8938259/pexels-photo-8938259.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+                src={imageSources.hands}
                 alt="Business owner using mobile app"
-                className="absolute inset-0 h-full w-full object-cover"
+                className="absolute inset-0 h-full w-full object-cover saturate-[0.92] transition-transform duration-700 hover:scale-[1.03]"
               />
             </Reveal>
           </div>
@@ -542,16 +553,16 @@ export default function Home() {
       ══════════════════════════════════════════════════════ */}
       <section className="relative overflow-hidden bg-white py-24 lg:py-32">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="relative overflow-hidden rounded-3xl gradient-brand px-8 py-12 mb-16">
+          <div className="relative mb-16 border-b-2 border-brand-orange pb-10">
             <WaveDivider />
             <div className="relative z-10 text-center max-w-3xl mx-auto">
               <Reveal>
-                <h2 className="font-display text-4xl font-extrabold leading-tight text-white sm:text-5xl">
+                <h2 className="font-display text-4xl font-extrabold leading-tight text-navy-800 sm:text-5xl">
                   Everyone benefits.
                 </h2>
               </Reveal>
               <Reveal delay={1}>
-                <p className="mt-4 text-lg text-white/90">
+                <p className="mt-4 max-w-2xl text-lg text-navy-500">
                   MinchiHQ brings clarity, control and confidence to everyone who is part of your business.
                 </p>
               </Reveal>
@@ -592,7 +603,7 @@ export default function Home() {
               },
             ].map((item, i) => (
               <Reveal key={item.title} delay={((i % 3) + 1) as 1 | 2 | 3}>
-                <div className="h-full rounded-3xl border border-navy-100 bg-white p-7 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_50px_-20px_rgba(21,22,42,0.14)]">
+                <div className={`h-full rounded-3xl border p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_-20px_rgba(21,22,42,0.14)] ${i === 0 ? 'border-orange-100 bg-[#FFF4E8] lg:col-span-2' : 'border-navy-100 bg-white'}`}>
                   <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-orange-50">
                     <item.icon className="h-5 w-5 text-brand-orange" />
                   </span>
@@ -639,11 +650,11 @@ export default function Home() {
                 body="MinchiHQ is an outcome-focused service that gives you the people, technology and clarity to run a healthier, more valuable business."
               />
             </div>
-            <Reveal delay={1} className="relative h-72 overflow-hidden rounded-3xl sm:h-80">
+            <Reveal delay={1} className="relative h-72 overflow-hidden fade-left sm:h-80">
               <img
-                src="https://images.pexels.com/photos/36729739/pexels-photo-36729739.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+                src={imageSources.partnership}
                 alt="Confident cafe owner"
-                className="absolute inset-0 h-full w-full object-cover"
+                className="absolute inset-0 h-full w-full object-cover saturate-[0.92] transition-transform duration-700 hover:scale-[1.03]"
               />
             </Reveal>
           </div>
@@ -701,11 +712,11 @@ export default function Home() {
                 body="Every business is different. That's why we provide a customised monthly fee based on your business size, locations and specific requirements."
               />
             </div>
-            <Reveal delay={1} className="relative h-72 overflow-hidden rounded-3xl sm:h-80">
+            <Reveal delay={1} className="relative h-72 overflow-hidden fade-left sm:h-80">
               <img
-                src="https://images.pexels.com/photos/319941/pexels-photo-319941.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+                src={imageSources.investment}
                 alt="Tropical Sri Lanka beach sunset"
-                className="absolute inset-0 h-full w-full object-cover"
+                className="absolute inset-0 h-full w-full object-cover saturate-[0.92] transition-transform duration-700 hover:scale-[1.03]"
               />
             </Reveal>
           </div>
@@ -847,11 +858,11 @@ export default function Home() {
               </Reveal>
             </div>
 
-            <Reveal delay={1} className="relative h-72 overflow-hidden rounded-3xl sm:h-80">
+            <Reveal delay={1} className="relative h-72 overflow-hidden fade-left sm:h-80">
               <img
-                src="https://images.pexels.com/photos/10975691/pexels-photo-10975691.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+                src={imageSources.contact}
                 alt="Laptop and coffee at tropical beach workspace"
-                className="absolute inset-0 h-full w-full object-cover"
+                className="absolute inset-0 h-full w-full object-cover saturate-[0.92] transition-transform duration-700 hover:scale-[1.03]"
               />
             </Reveal>
           </div>

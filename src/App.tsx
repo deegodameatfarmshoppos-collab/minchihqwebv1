@@ -3,6 +3,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
 import Home from './pages/Home';
+import BusinessOverview from './pages/BusinessOverview';
 import Serve from './pages/Serve';
 import Apps from './pages/Apps';
 import Business from './pages/Business';
@@ -26,6 +27,7 @@ export default function App() {
         <main className="flex-1">
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/overview" element={<BusinessOverview />} />
             <Route path="/serve" element={<Serve />} />
             <Route path="/apps" element={<Apps />} />
             <Route path="/business" element={<Business />} />
